@@ -25,7 +25,10 @@
   .snow-btn:hover{border-color:var(--ink,#F2F3FA)}
   .snow-btn:focus-visible{outline:2px solid var(--coral,#FF6A45);outline-offset:3px}
   .snow-btn canvas{width:22px;height:26px}
-  @media (max-width:380px){.nav .in{gap:8px}.snow-btn{width:38px;height:38px}}`;
+  @media (min-width:901px) and (max-width:1240px){.nav .in{column-gap:14px}.links{font-size:13px;column-gap:12px}}
+  @media (max-width:520px){.nav .in{column-gap:8px;flex-wrap:nowrap}.snow-btn{width:38px;height:38px}}
+  @media (max-width:430px){.brand .wm-code{font-size:14px}}
+  @media (max-width:389px){.brand .wm-code{display:none}}`;
   document.head.appendChild(css);
 
   function pixelCanvas(cls) {
