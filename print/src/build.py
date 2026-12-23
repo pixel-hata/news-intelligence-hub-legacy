@@ -81,11 +81,21 @@ fly['flyer-1-promo'] = page('Листівка 1 — акція −50%', f'''
       <div style="font:700 7mm/1.12 var(--display);letter-spacing:-.03em;max-width:95mm">на будь-який проєкт<br>і готові роботи</div>
       <div style="font:600 4mm var(--body);color:var(--muted)">до 31 липня</div></div>
     <div style="align-self:start">{rows}</div>
-    <div style="display:grid;grid-template-columns:1fr 34mm;gap:6mm;align-items:end">
-      <div style="display:grid;gap:3mm"><div style="font:700 4.6mm/1.25 var(--display)">Порахуйте ціну<br>за 2 хвилини</div>
-      <div style="font:500 3.2mm/1.4 var(--body);color:var(--muted)">Наведіть камеру на QR — бот на сайті поставить кілька питань і назве суму.</div>
-      {contacts('inherit', '3.4mm', '1.8mm')}</div>
-      <div class="qr" style="width:34mm;height:34mm;border-radius:3.5mm;padding:2mm"><img src="qr-dark.png"></div></div>
+    <div style="display:grid;gap:4mm">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;text-align:center">
+        <div style="display:grid;gap:1.6mm;justify-items:center"><div class="qr" style="width:28mm;height:28mm;border-radius:3mm;padding:1.6mm"><img src="qr-dark.png"></div>
+          <div style="font:700 3.1mm/1.25 var(--body)">Сайт<br><span style="font-weight:600;color:var(--muted)">порахуй ціну за 2 хв</span></div></div>
+        <div style="display:grid;gap:1.6mm;justify-items:center"><div class="qr" style="width:28mm;height:28mm;border-radius:3mm;padding:1.6mm"><img src="qr-insta.png"></div>
+          <div style="font:700 3.1mm/1.25 var(--body)">Instagram<br><span style="font-weight:600;color:var(--muted)">{IG}</span></div></div>
+        <div style="display:grid;gap:1.6mm;justify-items:center"><div class="qr" style="width:28mm;height:28mm;border-radius:3mm;padding:1.6mm"><img src="qr-tg.png"></div>
+          <div style="font:700 3.1mm/1.25 var(--body)">Telegram<br><span style="font-weight:600;color:var(--muted)">{TG}</span></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;padding-top:3.4mm;border-top:.25mm solid rgba(255,255,255,.16)">
+        <div><div style="font:600 2.8mm var(--body);color:var(--muted)">Анастасія</div><div style="font:700 3.5mm var(--body);white-space:nowrap">+380 96 105 23 65</div></div>
+        <div><div style="font:600 2.8mm var(--body);color:var(--muted)">Дмитро</div><div style="font:700 3.5mm var(--body);white-space:nowrap">+380 50 750 89 33</div></div>
+        <div><div style="font:600 2.8mm var(--body);color:var(--coral-l)">Робочий · Telegram</div><div style="font:700 3.5mm var(--body);white-space:nowrap">+380 68 733 31 58</div></div>
+      </div>
+    </div>
   </div></section>''')
 
 beauty_css = '.feat{display:grid;gap:2.4mm}.feat div{display:flex;gap:2.6mm;align-items:center;font:600 3.9mm var(--body)}.feat i{width:2.4mm;height:2.4mm;border-radius:.6mm;background:linear-gradient(135deg,var(--blue-l),var(--coral));flex:none}'
