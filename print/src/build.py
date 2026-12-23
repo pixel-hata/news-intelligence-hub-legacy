@@ -228,34 +228,32 @@ cards['laptop-card-neon'] = page('Візитка-ноутбук', f"""
   </div>
 </section>""", laptop_css)
 
-# ---------------- ІМЕННІ ВІЗИТКИ (палітра «Неон») ----------------
+# ---------------- ВІЗИТКА КОМАНДИ: Анастасія + Дмитро (палітра «Неон») ----------------
 c = PAL['D1-neon']
-PEOPLE = {
-  'anastasia': ('Анастасія Коцубенко', 'UI/UX design · frontend', '+380 96 105 23 65'),
-  'dmytro':    ('Дмитро Завадський', 'full-stack · backend · AI', '+380 50 750 89 33'),
-}
-for key, (full, role, phone) in PEOPLE.items():
-    css = (f".codeD{{font:500 2.1mm/1.55 var(--mono);color:{c['txt']}}}.codeD .c{{color:{c['com']}}}.codeD .s{{color:{c['str']}}}.codeD .k2{{color:{c['key']}}}.codeD .p{{color:{c['punc']}}}"
-           f".backD{{background:{c['back']}}}.backD::before{{content:'';position:absolute;inset:0;background:radial-gradient(70% 100% at 0% 0%,{c['glow1']},transparent 60%),radial-gradient(60% 90% at 100% 100%,{c['glow2']},transparent 60%)}}"
-           ".wmW i,.wmW b{color:#fff}"
-           ".role{font:800 1.9mm var(--body);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#9AA8FF,#FF8FB4,#FF9A7A);-webkit-background-clip:text;background-clip:text;color:transparent}")
-    cards['card-name-' + key] = page('Візитка — ' + full, f"""
+css = (f".codeD{{font:500 1.95mm/1.5 var(--mono);color:{c['txt']}}}.codeD .c{{color:{c['com']}}}.codeD .s{{color:{c['str']}}}.codeD .k2{{color:{c['key']}}}"
+       f".backD{{background:{c['back']}}}.backD::before{{content:'';position:absolute;inset:0;background:radial-gradient(70% 100% at 0% 0%,{c['glow1']},transparent 60%),radial-gradient(60% 90% at 100% 100%,{c['glow2']},transparent 60%)}}"
+       ".wmW i,.wmW b{color:#fff}"
+       ".nm{font:700 2.75mm/1.1 var(--display);letter-spacing:-.02em;color:#fff}"
+       ".role{font:800 1.5mm var(--body);letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(90deg,#9AA8FF,#FF8FB4,#FF9A7A);-webkit-background-clip:text;background-clip:text;color:transparent}"
+       ".ph{font:600 2.2mm var(--mono);color:" + c['str'] + "}")
+def person(name, role, phone):
+    return f'<div style="display:grid;gap:.6mm"><div class="nm">{name}</div><div class="role">{role}</div><div class="ph">{phone}</div></div>'
+cards['card-team-neon'] = page('Візитка команди', f"""
 <section class="page card" style="background:{c['front']}"><div class="safe" style="display:grid;place-items:center;text-align:center;gap:1.5mm">
   <img src="{MARK}" style="width:17mm;filter:drop-shadow(0 1mm 2mm rgba(0,0,0,.35))">
   <div style="font-size:6.6mm" class="wmW">{WM}</div>
   <div style="font:700 2.1mm var(--body);letter-spacing:.16em;text-transform:uppercase;opacity:.92">digital studio</div>
 </div></section>
-<section class="page card backD"><div class="safe" style="display:grid;grid-template-columns:1fr 16.5mm;gap:3mm;align-items:center">
-  <div style="display:grid;gap:1.6mm">
-    <div style="font:700 3.9mm/1.1 var(--display);letter-spacing:-.03em;color:#fff">{full}</div>
-    <div class="role">{role}</div>
-    <div class="codeD" style="margin-top:1mm">
-      <span class="k2">phone</span>: <span class="s">"{phone}"</span>,<br>
-      <span class="k2">telegram</span>: <span class="s">"{TG}"</span>,<br>
+<section class="page card backD"><div class="safe" style="display:grid;grid-template-columns:1fr 16mm;gap:3mm;align-items:center">
+  <div style="display:grid;gap:2.2mm">
+    {person('Анастасія Коцубенко', 'UI/UX design · frontend', '+380 96 105 23 65')}
+    {person('Дмитро Завадський', 'full-stack · backend · AI', '+380 50 750 89 33')}
+    <div class="codeD" style="padding-top:1.4mm;border-top:.2mm solid rgba(255,255,255,.12)">
+      <span class="k2">telegram</span>: <span class="s">"{TG}"</span> <span class="c">· +380 68 733 31 58</span><br>
       <span class="k2">instagram</span>: <span class="s">"{IG}"</span></div>
   </div>
-  <div style="display:grid;gap:1mm;justify-items:center"><div class="qr" style="width:16.5mm;height:16.5mm;box-shadow:0 0 0 .5mm rgba(255,255,255,.12)"><img src="qr-dark.png"></div>
-  <div style="font:700 1.6mm/1.25 var(--body);color:{c['com']};text-align:center">сайт ·<br>порахуй ціну</div></div>
+  <div style="display:grid;gap:1mm;justify-items:center"><div class="qr" style="width:16mm;height:16mm;box-shadow:0 0 0 .5mm rgba(255,255,255,.12)"><img src="qr-dark.png"></div>
+  <div style="font:700 1.55mm/1.25 var(--body);color:{c['com']};text-align:center">сайт ·<br>порахуй ціну</div></div>
 </div><div style="position:absolute;left:0;right:0;bottom:0;height:1.3mm;background:{c['bar']}"></div></section>""", css)
 
 for name, html in {**cards, **fly}.items():
