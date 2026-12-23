@@ -141,6 +141,36 @@ fly['flyer-3-business'] = page('Листівка 3 — для бізнесу', f
       <div class="qr" style="width:31mm;height:31mm;border:.3mm solid #E3E5EF"><img src="qr-ink.png"></div></div>
   </div></section>''', biz_css)
 
+# ---------------- ВІЗИТКА D: градієнт (лице) + код (зворот) в одній палітрі ----------------
+# Кожна палітра: градієнт лиця, фон звороту, світіння, кольори коду, смужка.
+PAL = {
+  'D1-neon':   dict(front='linear-gradient(125deg,#3550F0 0%,#7A3CE0 45%,#FF3D6E 80%,#FF6A45 100%)',
+                    back='#120C26', glow1='rgba(83,95,255,.42)', glow2='rgba(255,61,110,.34)',
+                    key='#9AA8FF', str='#FF8FB4', com='#8C82B8', punc='#FF9A7A', txt='#E9E6F7', bar='linear-gradient(90deg,#3550F0,#7A3CE0,#FF3D6E,#FF6A45)'),
+  'D2-night':  dict(front='linear-gradient(125deg,#1C2470 0%,#4B2A9A 45%,#B0337E 85%,#E0526A 100%)',
+                    back='#0D0B1E', glow1='rgba(75,42,154,.55)', glow2='rgba(176,51,126,.35)',
+                    key='#A99CFF', str='#F28DB8', com='#7C74A6', punc='#E0A0FF', txt='#E6E3F5', bar='linear-gradient(90deg,#1C2470,#4B2A9A,#B0337E,#E0526A)'),
+  'D3-sunset': dict(front='linear-gradient(125deg,#FF6A45 0%,#FF3D6E 40%,#9B3CE0 80%,#4B4FF0 100%)',
+                    back='#1A0E1F', glow1='rgba(255,106,69,.35)', glow2='rgba(155,60,224,.38)',
+                    key='#FFB088', str='#FFD08A', com='#A98AA8', punc='#FF7DA0', txt='#F6EBEF', bar='linear-gradient(90deg,#FF6A45,#FF3D6E,#9B3CE0,#4B4FF0)'),
+}
+for key, c in PAL.items():
+    css = (f".codeD{{font:500 2.35mm/1.6 var(--mono);color:{c['txt']}}}.codeD .c{{color:{c['com']}}}.codeD .s{{color:{c['str']}}}.codeD .k2{{color:{c['key']}}}.codeD .p{{color:{c['punc']}}}"
+           f".backD{{background:{c['back']}}}.backD::before{{content:'';position:absolute;inset:0;background:radial-gradient(70% 100% at 0% 0%,{c['glow1']},transparent 60%),radial-gradient(60% 90% at 100% 100%,{c['glow2']},transparent 60%)}}"
+           ".wmW i,.wmW b{color:#fff}")
+    cards['card-' + key] = page('Візитка ' + key, f"""
+<section class="page card" style="background:{c['front']}"><div class="safe" style="display:grid;place-items:center;text-align:center;gap:1.5mm">
+  <img src="{MARK}" style="width:17mm;filter:drop-shadow(0 1mm 2mm rgba(0,0,0,.35))">
+  <div style="font-size:6.6mm" class="wmW">{WM}</div>
+  <div style="font:700 2.1mm var(--body);letter-spacing:.16em;text-transform:uppercase;opacity:.92">digital studio</div>
+</div></section>
+<section class="page card backD"><div class="safe" style="display:grid;grid-template-columns:1fr 18mm;gap:3mm;align-items:center">
+  <div class="codeD"><span class="c">// звʼязатися</span><br>
+  <span class="k2">telegram</span>: <span class="s">"{TG}"</span>,<br><span class="k2">instagram</span>: <span class="s">"{IG}"</span>,<br>
+  <span class="c">// порахувати ціну →</span><br><span class="s" style="font-size:.8em">"{SITE}"</span></div>
+  <div class="qr" style="width:18mm;height:18mm;box-shadow:0 0 0 .5mm rgba(255,255,255,.12)"><img src="qr-dark.png"></div>
+</div><div style="position:absolute;left:0;right:0;bottom:0;height:1.3mm;background:{c['bar']}"></div></section>""", css)
+
 for name, html in {**cards, **fly}.items():
     open(os.path.join(SRC, name + '.html'), 'w', encoding='utf-8').write(html)
 print('built', len(cards), 'cards,', len(fly), 'flyers')
