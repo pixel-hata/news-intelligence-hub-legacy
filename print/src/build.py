@@ -182,6 +182,52 @@ for key, c in PAL.items():
   <div style="font:700 1.6mm/1.25 var(--body);color:{c['com']};text-align:center">сайт ·<br>порахуй ціну</div></div>
 </div><div style="position:absolute;left:0;right:0;bottom:0;height:1.3mm;background:{c['bar']}"></div></section>""", css)
 
+# ---------------- ВІЗИТКА-НОУТБУК: розкладачка 90 × 100 мм, згин посередині ----------------
+c = PAL['D1-neon']
+keys = ''.join('<i></i>' for _ in range(13 * 4))
+laptop_css = (".sheet{width:calc(90mm + 4mm);height:calc(100mm + 4mm)}"
+  ".half{position:absolute;left:0;right:0;height:calc(50mm + 2mm)}.top{top:0}.bot{bottom:0}"
+  ".fold{position:absolute;left:0;right:0;top:calc(50% - .1mm);height:.2mm;background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 2mm,rgba(255,255,255,.0) 2mm 4mm)}"
+  f".codeD{{font:500 2.05mm/1.5 var(--mono);color:{c['txt']}}}.codeD .c{{color:{c['com']}}}.codeD .s{{color:{c['str']}}}.codeD .k2{{color:{c['key']}}}.codeD .p{{color:{c['punc']}}}"
+  ".kb{display:grid;grid-template-columns:repeat(13,1fr);gap:.55mm}.kb i{height:3.1mm;border-radius:.6mm;background:#1E1C2E;box-shadow:inset 0 -.25mm 0 rgba(0,0,0,.5),0 0 0 .1mm rgba(255,255,255,.06)}"
+  ".wmW i,.wmW b{color:#fff}")
+cards['laptop-card-neon'] = page('Візитка-ноутбук', f"""
+<!-- СТОРОНА 1 (зовнішня): верх = кришка (надруковано догори дриґом, щоб у закритому вигляді було рівно), низ = дно ноутбука -->
+<section class="page sheet" style="background:#0E0C1C">
+  <div class="half top" style="background:{c['front']};transform:rotate(180deg)">
+    <div class="safe" style="display:grid;place-items:center;text-align:center;gap:1.4mm;inset:calc(2mm + 4mm)">
+      <img src="{MARK}" style="width:16mm;filter:drop-shadow(0 1mm 2mm rgba(0,0,0,.35))">
+      <div class="wmW" style="font-size:5.6mm">{WM}</div>
+      <div style="font:700 1.9mm var(--body);letter-spacing:.18em;text-transform:uppercase;opacity:.9">digital studio</div></div></div>
+  <div class="half bot" style="background:#14122A">
+    <div style="position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 100%,{c['glow2']},transparent 60%)"></div>
+    <div style="position:absolute;left:8mm;right:8mm;bottom:7mm;display:flex;justify-content:space-between">{''.join('<span style="width:6mm;height:1.6mm;border-radius:1mm;background:#2A2740"></span>' for _ in range(2))}</div>
+    <div style="position:absolute;left:8mm;right:8mm;top:9mm;display:flex;justify-content:space-between">{''.join('<span style="width:6mm;height:1.6mm;border-radius:1mm;background:#2A2740"></span>' for _ in range(2))}</div>
+    <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:600 2mm/1.6 var(--mono);color:{c['com']}">
+      <div>model: <span style="color:{c['str']}">PH-2026</span> · made in Ukraine 🇺🇦<br>{IG} · {TG}</div></div></div>
+</section>
+<!-- СТОРОНА 2 (внутрішня): верх = екран з контактами, низ = клавіатура з QR замість тачпада -->
+<section class="page sheet" style="background:#0E0C1C">
+  <div class="half top" style="background:#1A1830">
+    <div style="position:absolute;left:4.2mm;right:4.2mm;top:4.2mm;bottom:3mm;border-radius:1.6mm;background:{c['back']};overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(70% 100% at 0% 0%,{c['glow1']},transparent 60%),radial-gradient(60% 90% at 100% 100%,{c['glow2']},transparent 60%)"></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:3.2mm;background:rgba(255,255,255,.05);display:flex;align-items:center;gap:.9mm;padding-left:2mm">
+        <span style="width:1.2mm;height:1.2mm;border-radius:50%;background:#FF5F57"></span><span style="width:1.2mm;height:1.2mm;border-radius:50%;background:#FEBC2E"></span><span style="width:1.2mm;height:1.2mm;border-radius:50%;background:#28C840"></span>
+        <span style="font:500 1.5mm var(--mono);color:{c['com']};margin-left:1.5mm">contacts.js — pixel hata</span></div>
+      <div class="codeD" style="position:absolute;left:3.2mm;top:5.2mm;right:3mm"><span class="c">// звʼязатися</span><br>
+      <span class="k2">telegram</span>: <span class="s">"{TG}"</span>,<br><span class="k2">instagram</span>: <span class="s">"{IG}"</span>,<br>
+      <span class="k2">phone</span>: <span class="p">{{</span><br>&nbsp;&nbsp;Анастасія: <span class="s">"+380 96 105 23 65"</span>,<br>
+      &nbsp;&nbsp;Дмитро: <span class="s">"+380 50 750 89 33"</span>,<br>&nbsp;&nbsp;робочий_tg: <span class="s">"+380 68 733 31 58"</span><br><span class="p">}}</span></div></div>
+    <span style="position:absolute;left:50%;top:1.9mm;width:1.1mm;height:1.1mm;margin-left:-.55mm;border-radius:50%;background:#33304A"></span></div>
+  <div class="half bot" style="background:linear-gradient(180deg,#24223A,#1A1830)">
+    <div style="position:absolute;left:0;right:0;top:0;height:1.2mm;background:{c['bar']};opacity:.9"></div>
+    <div class="kb" style="position:absolute;left:6mm;right:6mm;top:4.5mm">{keys}</div>
+    <div style="position:absolute;left:50%;bottom:4mm;transform:translateX(-50%);display:flex;align-items:center;gap:2.4mm">
+      <div class="qr" style="width:15mm;height:15mm;border-radius:1.6mm;padding:1mm"><img src="qr-dark.png"></div>
+      <div style="font:700 1.9mm/1.35 var(--body);color:#C9C6E0">натисни тачпад 😉<br><span style="color:{c['com']};font-weight:600">сайт · порахуй ціну</span></div></div>
+  </div>
+</section>""", laptop_css)
+
 for name, html in {**cards, **fly}.items():
     open(os.path.join(SRC, name + '.html'), 'w', encoding='utf-8').write(html)
 print('built', len(cards), 'cards,', len(fly), 'flyers')
