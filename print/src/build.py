@@ -18,8 +18,7 @@ def page(title, body, extra_css=''):
 
 def contacts(color='inherit', size='2.55mm', gap='1.6mm'):
     return (f'<div style="display:grid;gap:{gap};font:600 {size}/1.2 var(--body);color:{color}">'
-            f'<div class="row">{I_TG}<span>{TG}</span></div><div class="row">{I_IG}<span>{IG}</span></div>'
-            f'<div class="row">{I_WEB}<span style="font-size:.86em">{SITE}</span></div></div>')
+            f'<div class="row">{I_TG}<span>{TG}</span></div><div class="row">{I_IG}<span>{IG}</span></div></div>')
 
 # ---------------- ВІЗИТКИ ----------------
 cards = {}
@@ -62,7 +61,7 @@ cards['card-C-code'] = page('Візитка C — код', f'''
 <section class="page card dark"><div class="safe" style="display:grid;grid-template-columns:1fr 18mm;gap:3mm;align-items:center">
   <div class="code" style="font-size:2.3mm"><span class="c">// звʼязатися</span><br>
   telegram: <span class="s">"{TG}"</span>,<br>instagram: <span class="s">"{IG}"</span>,<br>
-  <span class="c">// порахувати ціну →</span><br><span class="s" style="font-size:.82em">"{SITE}"</span></div>
+  <span class="c">// QR → сайт, порахуй ціну</span></div>
   <div class="qr" style="width:18mm;height:18mm"><img src="qr-dark.png"></div>
 </div></section>''', code_css)
 
@@ -106,7 +105,7 @@ fly['flyer-2-beauty'] = page('Листівка 2 — бʼюті-майстрам
     <div class="row" style="gap:3mm"><img src="{MARK}" style="width:13mm"><div class="light" style="font-size:6mm;background:none">{WM}</div></div>
     <div style="display:grid;gap:2.5mm;margin-top:2mm"><div class="k" style="font-size:3mm;color:#D9415E">для бʼюті-майстрів</div>
       <div style="font:700 8mm/1.05 var(--display);letter-spacing:-.04em">Свій сайт,<br>де клієнтки<br>записуються самі</div></div>
-    <div style="border-radius:4mm;overflow:hidden;box-shadow:0 4mm 10mm rgba(30,26,36,.22);border:.4mm solid #fff;height:58mm">
+    <div style="border-radius:4mm;overflow:hidden;box-shadow:0 4mm 10mm rgba(30,26,36,.22);border:.4mm solid #fff;height:46mm">
       <img src="{rel('assets/work/suptelia.jpg')}" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
     <div style="display:grid;grid-template-columns:1fr 30mm;gap:5mm;align-items:start">
       <div class="feat"><div><i></i>Онлайн-запис 24/7</div><div><i></i>Прайс і фото «до / після»</div><div><i></i>Відгуки клієнток</div><div><i></i>Ви самі змінюєте ціни й фото</div></div>
@@ -115,7 +114,11 @@ fly['flyer-2-beauty'] = page('Листівка 2 — бʼюті-майстрам
     <div style="display:grid;gap:3mm;padding-top:4mm;border-top:.3mm solid #EADDE0;align-self:end">
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:4mm"><div style="font:700 3.4mm var(--body);color:#5A5262">готовий сайт<br>під ваш бренд</div>
       <div style="font:800 11mm/1 var(--display);letter-spacing:-.04em;color:#D9415E;white-space:nowrap">від $100 <s style="font:600 4.5mm var(--body);color:#9A8FA0">$200</s></div></div>
-      <div style="display:flex;flex-wrap:wrap;gap:2mm 6mm;font:600 3.2mm var(--body);color:#1E1A24"><span class="row">{I_TG}{TG}</span><span class="row">{I_IG}{IG}</span><span class="row">{I_WEB}{SITE}</span></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:2mm 6mm;font:600 3.2mm var(--body);color:#1E1A24"><span class="row">{I_TG}{TG}</span><span class="row">{I_IG}{IG}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;font:600 2.7mm/1.3 var(--body);color:#1E1A24">
+        <div><span style="opacity:.7">Анастасія</span><br><b style="font-size:3.1mm;white-space:nowrap">+380 96 105 23 65</b></div>
+        <div><span style="opacity:.7">Дмитро</span><br><b style="font-size:3.1mm;white-space:nowrap">+380 50 750 89 33</b></div>
+        <div><span style="opacity:.7">Робочий · Telegram</span><br><b style="font-size:3.1mm;white-space:nowrap">+380 68 733 31 58</b></div></div></div>
   </div></section>''', beauty_css)
 
 biz_css = '.svc{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}.svc div{background:#F4F5FB;border:.3mm solid #E3E5EF;border-radius:3mm;padding:3.6mm;display:grid;gap:1.4mm}.svc b{font:700 4.1mm var(--display);letter-spacing:-.02em;color:#141726}.svc span{font:500 3mm/1.35 var(--body);color:#555A72}'
@@ -137,8 +140,12 @@ fly['flyer-3-business'] = page('Листівка 3 — для бізнесу', f
     <div style="display:grid;grid-template-columns:1fr 31mm;gap:6mm;align-items:end">
       <div style="display:grid;gap:2.6mm"><div style="font:700 4.4mm var(--display);color:#141726">Короткий аудит — <span style="color:var(--pink)">безкоштовно</span></div>
       <div style="font:500 3mm/1.4 var(--body);color:#555A72">Розкажіть, що у вас робиться вручну — підкажемо, що автоматизувати і скільки це коштує.</div>
-      {contacts('#141726', '3.3mm', '1.5mm')}</div>
+      {contacts('#141726', '3.1mm', '1.3mm')}</div>
       <div class="qr" style="width:31mm;height:31mm;border:.3mm solid #E3E5EF"><img src="qr-ink.png"></div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;font:600 2.7mm/1.3 var(--body);color:#141726">
+        <div><span style="opacity:.7">Анастасія</span><br><b style="font-size:3.1mm;white-space:nowrap">+380 96 105 23 65</b></div>
+        <div><span style="opacity:.7">Дмитро</span><br><b style="font-size:3.1mm;white-space:nowrap">+380 50 750 89 33</b></div>
+        <div><span style="opacity:.7">Робочий · Telegram</span><br><b style="font-size:3.1mm;white-space:nowrap">+380 68 733 31 58</b></div></div>
   </div></section>''', biz_css)
 
 # ---------------- ВІЗИТКА D: градієнт (лице) + код (зворот) в одній палітрі ----------------
@@ -164,11 +171,15 @@ for key, c in PAL.items():
   <div style="font-size:6.6mm" class="wmW">{WM}</div>
   <div style="font:700 2.1mm var(--body);letter-spacing:.16em;text-transform:uppercase;opacity:.92">digital studio</div>
 </div></section>
-<section class="page card backD"><div class="safe" style="display:grid;grid-template-columns:1fr 18mm;gap:3mm;align-items:center">
-  <div class="codeD"><span class="c">// звʼязатися</span><br>
+<section class="page card backD"><div class="safe" style="display:grid;grid-template-columns:1fr 16.5mm;gap:2.5mm;align-items:center">
+  <div class="codeD" style="font-size:2.05mm;line-height:1.5"><span class="c">// звʼязатися</span><br>
   <span class="k2">telegram</span>: <span class="s">"{TG}"</span>,<br><span class="k2">instagram</span>: <span class="s">"{IG}"</span>,<br>
-  <span class="c">// порахувати ціну →</span><br><span class="s" style="font-size:.8em">"{SITE}"</span></div>
-  <div class="qr" style="width:18mm;height:18mm;box-shadow:0 0 0 .5mm rgba(255,255,255,.12)"><img src="qr-dark.png"></div>
+  <span class="k2">phone</span>: <span class="p">{{</span><br>
+  &nbsp;&nbsp;Анастасія: <span class="s">"+380 96 105 23 65"</span>,<br>
+  &nbsp;&nbsp;Дмитро: <span class="s">"+380 50 750 89 33"</span>,<br>
+  &nbsp;&nbsp;робочий_tg: <span class="s">"+380 68 733 31 58"</span><br><span class="p">}}</span></div>
+  <div style="display:grid;gap:1mm;justify-items:center"><div class="qr" style="width:16.5mm;height:16.5mm;box-shadow:0 0 0 .5mm rgba(255,255,255,.12)"><img src="qr-dark.png"></div>
+  <div style="font:700 1.6mm/1.25 var(--body);color:{c['com']};text-align:center">сайт ·<br>порахуй ціну</div></div>
 </div><div style="position:absolute;left:0;right:0;bottom:0;height:1.3mm;background:{c['bar']}"></div></section>""", css)
 
 for name, html in {**cards, **fly}.items():
